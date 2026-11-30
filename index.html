@@ -3,44 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#13242e">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" type="image/svg+xml" href="assets/noi-mark-on-dark.svg">
 <title>NJ Rebate Lookup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: field tool, plain and fast, readable in a parking lot on a phone
-   IDEA: a survey map legend — a search bar on top, each building a plotted parcel card
-   PICTURE: the live results list itself, building cards with a lighting status stamp
-   COLOUR and TYPE: survey map card — land, ink, contour brown, route magenta; Overpass
-   LAYOUT: sticky search band, one column of cards, max 760px */
+/* NOI Energy Group identity: navy header, blue links, green = lighting rebate on file.
+   Sora for headings and numbers, Figtree for text. Visual styling only. */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4f6470,#9fb3bb);
---card:light-dark(#ffffff,#13262f);--line:light-dark(#dcdccd,#24404b);--sea:light-dark(#bfe3ee,#123844);
---brown:light-dark(#a8551b,#e0965c);--mag:light-dark(#d6127e,#ff5fb0);--magbg:light-dark(#fde7f2,#3a1229)}
+--bg:light-dark(#f1f6fa,#071a2b);--ink:light-dark(#0a2540,#e6eef5);--mute:light-dark(#4a6074,#a9bdd0);
+--card:light-dark(#ffffff,#10304d);--line:light-dark(#d3dfe9,#234a6b);--sea:light-dark(#0a2540,#0b2238);
+--brown:light-dark(#0071bc,#5cb0ee);--mag:light-dark(#1f7a2e,#4cc85d);--magbg:light-dark(#e6f4e8,#12361f);
+--green:#39b54a;--blue:#0071bc;--head:'Sora','Helvetica Neue',Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,'Helvetica Neue',Arial,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:var(--sea);border-bottom:2px solid var(--brown);padding:12px 0 10px}
-h1{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
-h1 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+header{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;border-bottom:3px solid var(--green);padding:12px 0 10px}
+h1{margin:0 0 8px;font:700 19px/1.1 var(--head);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1 img{width:32px;height:32px;flex:none}
+h1 small{font:400 13px Figtree,Arial,sans-serif;color:#a9bdd0;margin-left:2px}
 .sbox{display:flex;gap:8px}
-input[type=search]{flex:1;font:inherit;font-size:17px;padding:11px 14px;min-height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
-input[type=search]:focus{outline:3px solid var(--mag);outline-offset:1px}
+input[type=search]{flex:1;font:inherit;font-size:17px;padding:11px 14px;min-height:48px;border:2px solid #fff;border-radius:8px;background:#fff;color:#0a2540}
+input[type=search]:focus{outline:3px solid var(--green);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
-.chip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-#count{color:var(--mute);margin-left:auto}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#0a2540}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+header .chip:focus-visible{outline-color:var(--green)}
+#count{color:#a9bdd0;margin-left:auto}
 main{padding:14px 0 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden;box-shadow:0 1px 2px rgba(10,37,64,.06)}
 .card>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:4px}
 .card>summary::-webkit-details-marker{display:none}
-.addr{font-weight:800;font-size:18px;line-height:1.2}
+.addr{font:700 18px/1.2 var(--head)}
 .city{color:var(--mute);font-size:14px}
 .co{font-size:15px}
-.stamp{justify-self:start;margin-top:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px;border:1.5px solid var(--mute);color:var(--mute)}
+.stamp{justify-self:start;margin-top:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--mute);color:var(--mute)}
 .stamp.lit{border-color:var(--mag);color:var(--mag);background:var(--magbg)}
 .meta{font-size:13px;color:var(--mute)}
 .meta b{color:var(--ink)}
@@ -49,12 +50,12 @@ main{padding:14px 0 40px}
 .it:last-of-type{border-bottom:0}
 .it .t{font-weight:600}
 .it .t.l{color:var(--mag)}
-.it .a{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .a{text-align:right;font:700 15px var(--head);white-space:nowrap;font-variant-numeric:tabular-nums}
 .it .s{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .maps{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--brown)}
-.more{display:block;width:100%;font:inherit;font-weight:700;min-height:48px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.more{display:block;width:100%;font:inherit;font-weight:700;min-height:48px;border-radius:8px;border:2px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer}
 .empty{padding:10px 2px;color:var(--mute)}
-.empty h2{color:var(--ink);font-size:18px;margin:0 0 6px}
+.empty h2{color:var(--ink);font:700 18px var(--head);margin:0 0 6px}
 .empty ul{padding-left:20px;margin:6px 0 14px}
 .src{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
 .stamp.sm{font-size:12px;margin:4px 0 0}
@@ -62,17 +63,17 @@ main{padding:14px 0 40px}
 .biz{padding:10px 0 2px;border-bottom:2px solid var(--line)}
 .biz:last-of-type{border-bottom:0}
 .bh{display:grid;gap:2px;padding-bottom:4px}
-.bn{font-weight:800;font-size:16px}
+.bn{font:700 16px var(--head)}
 .bs{font-size:13px;color:var(--mute)}
 .biz .it{padding-left:10px;border-left:3px solid var(--line)}
-.rules{margin-top:12px;padding:10px 14px;border:1.5px solid var(--brown);border-radius:10px;color:var(--ink)}
+.rules{margin-top:12px;padding:10px 14px;border:1.5px solid var(--brown);border-radius:8px;color:var(--ink)}
 .rules ul{margin:6px 0 0}
-mark{background:none;color:inherit;text-decoration:underline 2px var(--mag);text-underline-offset:2px}
+mark{background:none;color:inherit;text-decoration:underline 2px var(--green);text-underline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>NJ rebate lookup <small id="asof">Loading data…</small></h1>
+  <h1><img src="assets/noi-mark-on-dark.svg" alt="" width="32" height="32"><span>NJ rebate lookup</span> <small id="asof">Loading data…</small></h1>
   <form class="sbox" id="f" role="search">
     <label for="q" style="position:absolute;left:-9999px">Search address, business, city or ZIP</label>
     <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Address, business, city or ZIP" disabled>
