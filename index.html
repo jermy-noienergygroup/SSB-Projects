@@ -24,6 +24,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,'Helve
 header{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;border-bottom:3px solid var(--green);padding:12px 0 10px}
 h1{margin:0 0 8px;font:700 19px/1.1 var(--head);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 h1 img{width:32px;height:32px;flex:none}
+h1 .bars{display:inline-flex;align-items:center;gap:3px}
+h1 .bars i{display:block;height:5px;border-radius:999px;background:var(--green)}
+h1 .bars i:nth-child(1){width:20px}h1 .bars i:nth-child(2){width:7px;background:#5cb0ee}h1 .bars i:nth-child(3){width:13px}
+h1 .bars i:nth-child(4){width:26px}h1 .bars i:nth-child(5){width:6px;background:#5cb0ee}h1 .bars i:nth-child(6){width:12px}
 h1 small{font:400 13px Figtree,Arial,sans-serif;color:#a9bdd0;margin-left:2px}
 .sbox{display:flex;gap:8px}
 input[type=search]{flex:1;font:inherit;font-size:17px;padding:11px 14px;min-height:48px;border:2px solid #fff;border-radius:8px;background:#fff;color:#0a2540}
@@ -37,13 +41,14 @@ input[type=search]:focus{outline:3px solid var(--green);outline-offset:1px}
 header .chip:focus-visible{outline-color:var(--green)}
 #count{color:#a9bdd0;margin-left:auto}
 main{padding:14px 0 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden;box-shadow:0 1px 2px rgba(10,37,64,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden;box-shadow:0 1px 2px rgba(10,37,64,.06)}
 .card>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:4px}
 .card>summary::-webkit-details-marker{display:none}
 .addr{font:700 18px/1.2 var(--head)}
 .city{color:var(--mute);font-size:14px}
 .co{font-size:15px}
 .stamp{justify-self:start;margin-top:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--mute);color:var(--mute)}
+.card:has(> summary .stamp.lit){border-left-color:var(--green)}
 .stamp.lit{border-color:var(--mag);color:var(--mag);background:var(--magbg)}
 .meta{font-size:13px;color:var(--mute)}
 .meta b{color:var(--ink)}
@@ -57,7 +62,7 @@ main{padding:14px 0 40px}
 .maps{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--brown)}
 .more{display:block;width:100%;font:inherit;font-weight:700;min-height:48px;border-radius:8px;border:2px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer}
 .empty{padding:10px 2px;color:var(--mute)}
-.empty h2{color:var(--ink);font:700 18px var(--head);margin:0 0 6px}
+.empty h2{color:var(--ink);padding-left:10px;border-left:4px solid var(--green);font:700 18px var(--head);margin:0 0 6px}
 .empty ul{padding-left:20px;margin:6px 0 14px}
 .src{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
 .stamp.sm{font-size:12px;margin:4px 0 0}
@@ -68,14 +73,14 @@ main{padding:14px 0 40px}
 .bn{font:700 16px var(--head)}
 .bs{font-size:13px;color:var(--mute)}
 .biz .it{padding-left:10px;border-left:3px solid var(--line)}
-.rules{margin-top:12px;padding:10px 14px;border:1.5px solid var(--brown);border-radius:8px;color:var(--ink)}
+.rules{margin-top:12px;padding:10px 14px;border:1.5px solid var(--mag);border-left-width:5px;border-radius:8px;color:var(--ink)}
 .rules ul{margin:6px 0 0}
 mark{background:none;color:inherit;text-decoration:underline 2px var(--green);text-underline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1><img src="assets/noi-mark-on-dark.svg" alt="" width="32" height="32"><span>NJ rebate lookup</span> <small id="asof">Loading data…</small></h1>
+  <h1><img src="assets/noi-mark-on-dark.svg" alt="" width="32" height="32"><span>NJ rebate lookup</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> <small id="asof">Loading data…</small></h1>
   <form class="sbox" id="f" role="search">
     <label for="q" style="position:absolute;left:-9999px">Search address, business, city or ZIP</label>
     <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Address, business, city or ZIP" disabled>
