@@ -11,5 +11,8 @@ Live site: https://jermy-noienergygroup.github.io/SSB-Projects/
 pip install openpyxl
 python build_data.py "SSB-Projects-YYYY-MM-DD.xlsx"
 ```
-This rewrites `data.json`. Upload the new `data.json` to the repo (replace the old one); the site updates in a minute or two.
+This rewrites `data.json` and the `lookup/` folder. Push both to the repo; the site updates in a minute or two.
+
+**The NOI job form (repo `noi-job-intake`) reads `lookup/`** for the rebate check on every new job, so don't rename or remove it.
+`lookup/<street number % 500>.json` holds every rebate at addresses with that number.
 The script looks for tabs whose names start with `Retro`, `New Construction`, `P4P EB` and `P4P NC`.

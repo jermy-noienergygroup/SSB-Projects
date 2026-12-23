@@ -123,7 +123,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   const dated=R.filter(r=>r.date).map(r=>r.date).sort();
   $('asof').textContent=R.length.toLocaleString()+' records · list only runs to '+fmtD(dated[dated.length-1]);
   $('q').disabled=false;
-  let q='';try{q=localStorage.getItem('rl_q')||''}catch(e){}
+  let q=new URLSearchParams(location.search).get('q')||'';if(!q)try{q=localStorage.getItem('rl_q')||''}catch(e){}
   $('q').value=q;setLit(litOnly);run();
   if(!matchMedia('(pointer:coarse)').matches)$('q').focus();
 }).catch(e=>{$('out').innerHTML='<p class="empty">Could not load data.json ('+esc(e.message)+'). If you opened index.html straight from your files, it has to be served from a web host (GitHub Pages) instead.</p>'});

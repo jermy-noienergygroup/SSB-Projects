@@ -39,3 +39,5 @@ with open(out, 'w') as f:
     f.write(',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows))
     f.write('\n]}\n')
 print(len(rows), 'rows ->', out)
+import build_lookup
+build_lookup.build(os.path.dirname(out))  # small files the NOI job form reads
